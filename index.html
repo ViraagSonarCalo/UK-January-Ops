@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monthly Operations Review | Nov–Jan</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #151a2c;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.12);
+      --accent-warn: #f97316;
+      --accent-bad: #f43f5e;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --chip-bg: #111827;
+      --chip-border: #374151;
+      --pill-bg: #020617;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition: 200ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.08), transparent 40%),
+                  radial-gradient(circle at top right, rgba(74, 222, 128, 0.18), transparent 55%),
+                  var(--bg);
+      border-radius: 28px;
+      padding: 28px 28px 32px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 0, rgba(59, 130, 246, 0.18), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .title-block h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .title-block p {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .tagline span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.9);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .pill strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .kpi {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 14px;
+      padding: 10px 11px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(148, 163, 184, 0.18), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .kpi-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .trend.up {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(74, 222, 128, 0.4);
+    }
+
+    .trend.down {
+      color: #f97316;
+      background: rgba(248, 171, 84, 0.12);
+      border-color: rgba(248, 171, 84, 0.4);
+    }
+
+    .trend-neutral {
+      color: #e5e7eb;
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .trend-icon {
+      font-size: 0.8rem;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: #bbf7d0;
+      font-size: 0.7rem;
+      margin-top: 6px;
+    }
+
+    .highlight-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.9);
+    }
+
+    .section {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(55, 65, 81, 0.8);
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    .section p {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .section p span.strong {
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .key-message {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .key-message strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      font-size: 0.75rem;
+      color: #e5e7eb;
+    }
+
+    .chip.good {
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.12);
+    }
+
+    .chip.focus {
+      border-color: rgba(59, 130, 246, 0.7);
+      color: #bfdbfe;
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .list {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #e5e7eb;
+    }
+
+    .list ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .list li::before {
+      content: "•";
+      color: #9ca3af;
+      margin-top: 1px;
+      font-size: 0.8rem;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .footer-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 0.78rem;
+    }
+
+    .footer-pill strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 840px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="page-inner">
+      <header>
+        <div class="title-block">
+          <h1>Monthly Operations Review</h1>
+          <p>Performance snapshot across Nov–Jan, with January as a clear step-change in control and efficiency.</p>
+          <div class="pill-row">
+            <div class="pill"><strong>Period:</strong> Nov–Jan</div>
+            <div class="pill"><strong>Jan Status:</strong> Strongest performance to date</div>
+            <div class="pill"><strong>Theme:</strong> Quality ↑ · Cost ↓ · Control ↑</div>
+          </div>
+        </div>
+        <div>
+          <div class="tagline">
+            <span class="dot"></span>
+            Operational momentum: trending confidently upward
+          </div>
+        </div>
+      </header>
+
+      <!-- Headline KPIs -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">Headline KPIs · January Close</div>
+          <div class="card-tag">Improvement highlights</div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Total Complaints</div>
+              <div class="kpi-value">
+                53
+                <span class="trend down">
+                  <span class="trend-icon">▼</span>
+                  62% vs Nov (140)
+                </span>
+              </div>
+              <div class="kpi-sub">Customer issues significantly reduced while volumes increased.</div>
+              <div class="highlight-chip">
+                <span class="highlight-dot"></span>
+                Major quality win vs November baseline
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">PBV Compliance</div>
+              <div class="kpi-value">
+                99.72%
+                <span class="trend up">
+                  <span class="trend-icon">▲</span>
+                  +2.95 pts vs Nov
+                </span>
+              </div>
+              <div class="kpi-sub">Core process checks now operating at near best-in-class levels.</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Inventory Accuracy</div>
+              <div class="kpi-value">
+                YES
+                <span class="trend-neutral">Gap fully closed</span>
+              </div>
+              <div class="kpi-sub">“YES with 100% confidence” achieved in January.</div>
+              <div class="highlight-chip">
+                <span class="highlight-dot"></span>
+                Long-standing control gap eliminated
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Productive Staff Cost</div>
+              <div class="kpi-value">
+                28.34%
+                <span class="trend down">
+                  <span class="trend-icon">▼</span>
+                  10.6 pts vs Dec (38.90%)
+                </span>
+              </div>
+              <div class="kpi-sub">Lean dispatch team delivering higher volumes with fewer heads.</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Shortages / Buffer / Wastages</div>
+              <div class="kpi-value">
+                2–3%
+                <span class="trend down">
+                  <span class="trend-icon">▼</span>
+                  vs Dec 10–15%
+                </span>
+              </div>
+              <div class="kpi-sub">Waste now within acceptable operating range and trending stable.</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Monthly Labour Cost Savings</div>
+              <div class="kpi-value">
+                £8,569
+                <span class="trend up">
+                  <span class="trend-icon">▲</span>
+                  +27.15% MoM
+                </span>
+              </div>
+              <div class="kpi-sub">Proof that we can do more with less, without operational impact.</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Food Cost</div>
+              <div class="kpi-value">28.11%</div>
+              <div class="kpi-sub">Ongoing focus area for tighter control.</div>
+            </div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-inner">
+              <div class="kpi-label">Packaging Cost</div>
+              <div class="kpi-value">4.5%</div>
+              <div class="kpi-sub">To be managed alongside food cost for EBITDA impact.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <!-- Left column: narrative & themes -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Quality, Control & Cost Story</div>
+            <div class="card-tag">Context & key messages</div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Context</div>
+            <p>
+              Over the last three months, operations have remained stable while improving across
+              <span class="strong">quality, cost, and process control</span>. January marks a clear step-change,
+              with multiple KPIs landing at their strongest position to date.
+            </p>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Quality & customer experience</div>
+            <p>
+              Customer complaints reduced from <span class="strong">140 in November</span> to
+              <span class="strong">53 in January</span>. January performance improved despite higher delivery pressure,
+              indicating that fixes are holding under volume stress.
+            </p>
+            <div class="key-message">
+              <strong>Key message:</strong> Quality is improving under load, not just in ideal conditions.
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Process control & compliance</div>
+            <p>
+              PBV evaluations improved consistently, finishing January at <span class="strong">99.72%</span>,
+              a <span class="strong">+2.95 point uplift</span> over the period.
+            </p>
+            <p>
+              Inventory accuracy reached <span class="strong">“YES with 100% confidence”</span> in January,
+              closing a long-standing control gap and significantly strengthening the inventory control framework.
+            </p>
+            <div class="key-message">
+              <strong>Key message:</strong> Core controls are now operating at near best-in-class levels.
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Cost efficiency & productivity</div>
+            <p>
+              Productive staff cost reduced sharply from <span class="strong">38.90% in December</span> to
+              <span class="strong">28.34% in January</span>, delivering <span class="strong">£8,569</span> in absolute savings
+              and a <span class="strong">27.15% month-on-month improvement</span>.
+            </p>
+            <p>
+              The dispatch team was leaned down by <span class="strong">four heads</span> while still absorbing higher delivery volumes.
+            </p>
+            <div class="key-message">
+              <strong>Key message:</strong> We are doing more with less, without impacting operations.
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Waste / shortage / buffer control</div>
+            <p>
+              Waste dropped from <span class="strong">10–15% in December</span> to
+              <span class="strong">2–3% in January</span>, driven by tighter controls, better execution,
+              and clearer accountability on the floor.
+            </p>
+            <div class="key-message">
+              <strong>Key message:</strong> Waste is now within an acceptable operating range and trending stable.
+            </div>
+          </div>
+        </section>
+
+        <!-- Right column: projects, equipment, forward look -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">Projects, Equipment & Forward View</div>
+            <div class="card-tag">Locking in gains</div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Projects & continuous live improvement</div>
+            <div class="list">
+              <ul>
+                <li>Single sleeves project</li>
+                <li>CCTV in shopping area</li>
+                <li>New shopping trolley</li>
+                <li>Automatic labelling and printing with full conveyor</li>
+                <li>New nationwide boxes</li>
+                <li>Cooler bags with live trackers</li>
+                <li>Automatic sauce dispensing machine</li>
+                <li>Top-sealed containers project</li>
+                <li>Collaboration with PAL</li>
+                <li>Premium meal plan</li>
+                <li>Time utilisation via advance portioning</li>
+                <li>Ramadan 2026 in UK customer survey</li>
+                <li>Lock time changes for meal swap process</li>
+              </ul>
+            </div>
+            <div class="key-message">
+              <strong>Key message:</strong> These initiatives are designed to lock in current gains and support scalable growth.
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">New equipment</div>
+            <div class="chip-row">
+              <div class="chip good">15 units received</div>
+              <div class="chip">8 units pending delivery</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Looking ahead</div>
+            <p>
+              Dispatch team budget for 2026 is in progress, with week-over-week control based on deliveries.
+            </p>
+            <div class="chip-row">
+              <div class="chip focus">Clear success metrics to positive EBITDA</div>
+              <div class="chip focus">Defined operational readiness timelines</div>
+              <div class="chip focus">Tighter food & packaging cost control</div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Active action plans</div>
+            <div class="list">
+              <ul>
+                <li>Kitchen set-up (1 sous chef required; recommended: Chef Soni)</li>
+                <li>Porter, cleanliness and stewarding set-up</li>
+                <li>Maintenance and facilities issue stakeholder alignment</li>
+                <li>Receiving & supply chain improvements</li>
+                <li>New suppliers onboarding for competitive quality, price and readiness</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <div>
+          Overall, we are seeing strong operational momentum with measurable gains across quality, cost control,
+          efficiency and compliance putting us in a confident position to scale and support upcoming launches
+          without adding unnecessary complexity or cost.
+        </div>
+        <div class="footer-cta">
+          <div class="footer-pill"><strong>Now:</strong> Controls stabilised & costs trending down</div>
+          <div class="footer-pill"><strong>Next:</strong> Scale with clear EBITDA focus</div>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
